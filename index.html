@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ronan Lavorato — CV</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            cvdark: '#222830',
+            cvyellow: '#E6F438',
+            cvcyan: '#2BB8C8',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .cv-sheet { box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; }
+      .bg-cvdark { background-color: #222830 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body class="bg-slate-200/80 text-slate-800 min-h-screen py-4 px-3 sm:py-8 sm:px-6">
+
+  <!-- Minimal Top Language Bar -->
+  <div class="no-print max-w-4xl mx-auto mb-4 flex items-center justify-between gap-3">
+    <div class="inline-flex items-center gap-1 bg-cvdark p-1 rounded-full shadow-sm">
+      <button type="button" data-lang="es" class="lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer">Español</button>
+      <button type="button" data-lang="en" class="lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer">English</button>
+      <button type="button" data-lang="uk" class="lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer">Українська</button>
+    </div>
+
+    <button id="printBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold shadow-sm border border-slate-300/80 transition-colors cursor-pointer">
+      <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+      <span id="printLabel">PDF</span>
+    </button>
+  </div>
+
+  <!-- CV Sheet (Faithful 2-Column Layout) -->
+  <main class="cv-sheet max-w-4xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+
+    <!-- Left Dark Sidebar -->
+    <aside class="md:col-span-4 bg-cvdark text-slate-200 px-6 py-8 flex flex-col gap-7">
+
+      <!-- Profile Photo -->
+      <div class="flex flex-col items-center md:items-center">
+        <div class="w-36 h-36 rounded-full overflow-hidden ring-2 ring-white/15 shadow-lg">
+          <img
+            src="data:image/jpeg;base64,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"
+            alt="Ronan Lavorato"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <!-- Mobile Header Name (visible only on small screens) -->
+        <div class="mt-4 text-center md:hidden">
+          <h1 class="text-2xl font-extrabold text-cvyellow tracking-tight">Ronan Lavorato</h1>
+          <p class="text-sm font-semibold text-cvyellow/95 mt-0.5" data-i18n="header.role">Sales acquisition</p>
+          <p class="text-xs font-semibold text-cvcyan uppercase tracking-wider mt-0.5" data-i18n="header.region">LATAM</p>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <section>
+        <h2 class="text-xs font-bold uppercase tracking-widest text-cvcyan mb-3" data-i18n="sidebar.contact">CONTACTO</h2>
+        <ul class="space-y-2.5 text-xs sm:text-[13px] text-slate-200">
+          <li>
+            <a href="https://wa.me/5492215606878" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-cvyellow transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>+54 9 221 560 6878</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:ronan.lavorato@gmail.com" class="flex items-center gap-2.5 hover:text-cvyellow transition-colors break-all">
+              <i data-lucide="mail" class="w-4 h-4 text-rose-400 shrink-0"></i>
+              <span>ronan.lavorato@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/ronan-lavorato/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 underline underline-offset-2 hover:text-cvyellow transition-colors">
+              <i data-lucide="linkedin" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <span>Ronan Lavorato</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Languages -->
+      <section>
+        <h2 class="text-sm font-bold text-cvyellow mb-2.5" data-i18n="sidebar.languages">Idiomas</h2>
+        <ul id="languagesList" class="space-y-1 text-xs sm:text-[13px] text-slate-200"></ul>
+      </section>
+
+      <!-- Education -->
+      <section>
+        <h2 class="text-sm font-bold text-cvyellow mb-3" data-i18n="sidebar.education">Educación</h2>
+        <ul id="educationList" class="space-y-3 text-xs sm:text-[13px] text-slate-200"></ul>
+      </section>
+
+      <!-- Technologies -->
+      <section>
+        <h2 class="text-sm font-bold text-cvyellow mb-3" data-i18n="sidebar.technologies">Tecnologías</h2>
+        <div id="techList" class="space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-slate-200"></div>
+      </section>
+
+      <!-- References -->
+      <section>
+        <h2 class="text-sm font-bold text-cvyellow mb-3" data-i18n="sidebar.references">Referencias</h2>
+        <div id="referencesList" class="space-y-3.5 text-xs sm:text-[13px] text-slate-200"></div>
+      </section>
+
+      <!-- Connectivity & Availability -->
+      <section class="pt-3 border-t border-white/10 text-xs sm:text-[13px] text-slate-300 space-y-1">
+        <p>+500mbps ↑↓</p>
+        <p id="availabilityText"></p>
+      </section>
+
+    </aside>
+
+    <!-- Right White Column -->
+    <div class="md:col-span-8 flex flex-col bg-white">
+
+      <!-- Desktop Top Dark Header Banner (matching CV) -->
+      <header class="hidden md:block bg-cvdark px-8 pt-8 pb-6">
+        <h1 class="text-4xl font-extrabold text-cvyellow tracking-tight leading-none">Ronan Lavorato</h1>
+        <p class="text-lg font-bold text-cvyellow/95 mt-2" data-i18n="header.role">Sales acquisition</p>
+        <p class="text-xs font-bold text-cvcyan uppercase tracking-wider mt-1" data-i18n="header.region">LATAM</p>
+      </header>
+
+      <!-- Main Body: Intro + Experience -->
+      <div class="px-6 py-7 sm:px-8 sm:py-8 space-y-8 flex-1">
+
+        <!-- About / Intro -->
+        <section id="bioContainer" class="space-y-3 text-[13.5px] sm:text-sm text-slate-700 leading-relaxed"></section>
+
+        <!-- Experience -->
+        <section>
+          <h2 class="text-base font-extrabold uppercase tracking-wider text-slate-900 text-center pb-2 border-b border-slate-200 mb-6" data-i18n="main.experience">
+            EXPERIENCIA
+          </h2>
+          <div id="experienceList" class="space-y-6"></div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const DATA = {
+      es: {
+        pageTitle: 'Ronan Lavorato — CV (Español)',
+        printLabel: 'Imprimir / PDF',
+        header: {
+          role: 'Sales acquisition',
+          region: 'LATAM',
+        },
+        sidebar: {
+          contact: 'CONTACTO',
+          languages: 'Idiomas',
+          education: 'Educación',
+          technologies: 'Tecnologías',
+          references: 'Referencias',
+          linkedinLink: 'Aquí',
+          availability: 'Disponibilidad: Full',
+        },
+        main: {
+          experience: 'EXPERIENCIA',
+        },
+        languages: [
+          'Inglés conversacional',
+          'Español nativo',
+        ],
+        education: [
+          { title: 'Profesorado en Psicología', period: '(2014 - 2020)' },
+          { title: 'Maestría en Marketing', period: '(2020 - 2022)' },
+          { title: 'Comunicación Social', period: '(2012 - 2014)' },
+          { title: 'Project Manager (Microsoft)', period: '2024' },
+        ],
+        technologies: [
+          { label: 'Data:', value: 'Excel (Google Apps Script), Power BI, Amazon QS, Supabase, DB, SQL.' },
+          { label: 'CRM:', value: 'Kommo, Zoho, HubSpot.' },
+          { label: 'AI:', value: 'Skills, MCP, Multi-Agents, Orchestration.' },
+          { label: 'Lenguajes:', value: 'JS, TS, JSX, SQL, HTML, CSS.' },
+          { label: 'SDK:', value: 'Antigravity, VS Code.' },
+        ],
+        references: [
+          { role: 'Head of Supply - Kodland', name: 'Nazareno', url: 'https://www.linkedin.com/in/nazareno-quiroga/' },
+          { role: 'CEO RTS', name: 'Vladimir Kornigor', url: 'https://www.linkedin.com/in/vladimirkornigor/' },
+          { role: '(Director) GoITeens', name: 'Danyar Akhmedov', url: 'https://www.linkedin.com/in/dannyakh/' },
+        ],
+        bio: [
+          '¡Hola! Tengo 31 años y vivo en La Plata, capital de la provincia de Buenos Aires, Argentina.',
+          'Estudié Psicología y Comunicación Social en la Universidad Nacional de La Plata. Mis fortalezas principales se centran en la tecnología, la estrategia comercial y el desarrollo de negocios.',
+          'Durante los últimos 5+ años ayudé a startups internacionales en toda Latinoamérica a escalar sus equipos y operaciones, aportando en procesos de expansión, optimización de ventas y formación de equipos. Mis habilidades más fuertes son la negociación, la gestión de personas y los sistemas, siempre con un fuerte foco en resultados y eficiencia operativa.',
+          'En paralelo a mi perfil comercial, desarrollo activamente mis conocimientos en tecnología y programación. Esto me permite construir soluciones basadas en datos, crear automatizaciones y adaptarme rápidamente a distintos entornos y desafíos de negocio.',
+          'Me motivan los proyectos donde puedo generar impacto real, optimizar procesos y construir estructuras escalables. Si estás leyendo esto, es porque tengo un interés genuino en conectar y explorar cómo puedo aportar valor a tu equipo.',
+        ],
+        experiences: [
+          {
+            title: 'Sales Team Lead & Head of Coach (Kodland) Ed-Tech',
+            subtitle: '2022/24 - Rusia - Segmento LATAM',
+            bullets: [
+              'Adapté procesos de crecimiento y ventas para ajustarlos al mercado LATAM.',
+              'Gestioné más de 1,000 leads inbound por mes, manteniendo una tasa de conversión de ventas del 34%.',
+              'Brindé soporte en operaciones de pago y analítica utilizando Stripe y Amazon QuickSight.',
+              'Capacité e incorporé a más de cinco nuevos equipos de ventas, contribuyendo al incremento del Average Order Value (AOV) para NewCommerce.',
+              'Lideré y gestioné más de cuatro programas de mentoría y coaching.',
+              'Monitoreé KPIs, analicé métricas de rendimiento y realicé seguimiento semanal de objetivos comerciales.',
+            ],
+          },
+          {
+            title: 'Team Lead (GoITeens) Ucrania - Segmento LATAM',
+            subtitle: '',
+            bullets: [
+              'Incrementé el valor promedio de venta en un 20% entre nuevos clientes.',
+              'Agendé y conduje reuniones comerciales con clientes potenciales, brindando asesoramiento consultivo sobre productos digitales.',
+              'Desarrollé y optimicé procesos de ventas para mejorar la asistencia de lead a reunión y las tasas generales de conversión.',
+              'Evalué e implementé soluciones de pasarelas de pago para optimizar las operaciones de cobro en el mercado LATAM.',
+            ],
+          },
+          {
+            title: 'Growth Partner (RTS) USA - Segmento LATAM',
+            subtitle: '',
+            bullets: [
+              'Implementé una nueva estructura operativa y comercial B2C para acompañar el crecimiento del negocio.',
+              'Realicé análisis de datos para identificar oportunidades y respaldar la toma de decisiones estratégicas.',
+              'Trabajé estrechamente con el CEO en el diseño e implementación de nuevos procesos para el mercado LATAM.',
+              'Analicé el funnel de ventas e identifiqué cuellos de botella clave, mejorando la asistencia y aumentando la tasa Customer-to-Appointment (C2A).',
+              'Alineé la capacidad del equipo y la planificación operativa con el volumen de campañas publicitarias para asegurar escalabilidad y eficiencia.',
+              'Evalué e implementé soluciones de pago para respaldar integraciones en toda la región LATAM.',
+            ],
+          },
+          {
+            title: 'Growth & Sales Funnel Specialist — Lo Que Mastica Tu Mascota (PetShop)',
+            subtitle: 'Cadena de pet shops con 17 sucursales + venta online',
+            bullets: [
+              'Responsable de impulsar el crecimiento del negocio mediante análisis de datos, Business Intelligence y optimización del funnel de ventas. Diseñé KPIs y dashboards para la toma de decisiones basada en datos, optimicé campañas de adquisición de clientes, audité la experiencia del cliente y desarrollé estrategias comerciales basadas en datos en 17 sucursales y el canal online, impulsando la conversión, la rentabilidad y la escalabilidad.',
+            ],
+          },
+        ],
+      },
+
+      en: {
+        pageTitle: 'Ronan Lavorato — CV (English)',
+        printLabel: 'Print / PDF',
+        header: {
+          role: 'Sales acquisition',
+          region: 'LATAM',
+        },
+        sidebar: {
+          contact: 'CONTACT',
+          languages: 'Languages',
+          education: 'Education',
+          technologies: 'Technologies',
+          references: 'References',
+          linkedinLink: 'Here',
+          availability: 'Availability: Full',
+        },
+        main: {
+          experience: 'EXPERIENCE',
+        },
+        languages: [
+          'English — Conversational',
+          'Spanish — Native',
+        ],
+        education: [
+          { title: 'Teaching Degree in Psychology', period: '(2014 - 2020)' },
+          { title: "Master's in Marketing", period: '(2020 - 2022)' },
+          { title: 'Social Communication', period: '(2012 - 2014)' },
+          { title: 'Project Manager (Microsoft)', period: '2024' },
+        ],
+        technologies: [
+          { label: 'Data:', value: 'Excel (Google Apps Script), Power BI, Amazon QS, Supabase, DB, SQL.' },
+          { label: 'CRM:', value: 'Kommo, Zoho, HubSpot.' },
+          { label: 'AI:', value: 'Skills, MCP, Multi-Agents, Orchestration.' },
+          { label: 'Languages:', value: 'JS, TS, JSX, SQL, HTML, CSS.' },
+          { label: 'SDK:', value: 'Antigravity, VS Code.' },
+        ],
+        references: [
+          { role: 'Head of Supply - Kodland', name: 'Nazareno', url: 'https://www.linkedin.com/in/nazareno-quiroga/' },
+          { role: 'CEO RTS', name: 'Vladimir Kornigor', url: 'https://www.linkedin.com/in/vladimirkornigor/' },
+          { role: '(Director) GoITeens', name: 'Danyar Akhmedov', url: 'https://www.linkedin.com/in/dannyakh/' },
+        ],
+        bio: [
+          "Hi! I'm currently 31 years old and based in La Plata, the capital city of Buenos Aires Province, Argentina.",
+          'I studied Psychology and Social Communication at the National University of La Plata. My core strengths are centered around technology, commercial strategy, and business development.',
+          "For the past 5+ years, I've been helping international startups across LATAM scale their teams and operations, contributing to expansion processes, sales optimization, and team building. My strongest skills are negotiation, people management, and systems, always with a strong focus on results and operational efficiency.",
+          'Alongside my commercial background, I actively develop my knowledge in technology and programming. This allows me to build data-driven solutions, create automations, and quickly adapt to different business environments and challenges.',
+          "I'm motivated by projects where I can create real impact, optimize processes, and build scalable structures. If you're reading this, it's because I have a genuine interest in connecting and exploring how I can bring value to your team.",
+        ],
+        experiences: [
+          {
+            title: 'Sales Team Lead & Head of Coach (Kodland) Ed-Tech',
+            subtitle: '2022/24 - Russia - LATAM Segment',
+            bullets: [
+              'Adapted growth and sales processes to fit the LATAM market.',
+              'Managed over 1,000 inbound leads per month, maintaining a 34% sales conversion rate.',
+              'Provided payment operations support and analytics using Stripe and Amazon QuickSight.',
+              'Trained and onboarded more than five new sales teams, contributing to an increase in Average Order Value (AOV) for NewCommerce.',
+              'Led and managed over four mentorship and coaching programs.',
+              'Monitored KPIs, analyzed performance metrics, and tracked weekly business objectives.',
+            ],
+          },
+          {
+            title: 'Team Lead (GoITeens) Ukraine - LATAM Segment',
+            subtitle: '',
+            bullets: [
+              'Increased the average sale value by 20% among new customers.',
+              'Scheduled and conducted sales meetings with prospective clients, providing consultative guidance on digital products.',
+              'Developed and optimized sales processes to improve lead-to-meeting attendance and overall conversion rates.',
+              'Evaluated and implemented payment gateway solutions to optimize billing operations across the LATAM market.',
+            ],
+          },
+          {
+            title: 'Growth Partner (RTS) USA - LATAM Segment',
+            subtitle: '',
+            bullets: [
+              'Implemented a new B2C operational and sales structure to support business growth.',
+              'Performed data analysis to identify opportunities and support strategic decision-making.',
+              'Worked closely with the CEO to design and implement new processes for the LATAM market.',
+              'Analyzed the sales funnel and identified key bottlenecks, improving customer attendance and increasing the Customer-to-Appointment (C2A) rate.',
+              'Aligned team capacity and operational planning with advertising campaign volume to ensure scalability and efficiency.',
+              'Evaluated and implemented payment solutions to support integrations across the LATAM region.',
+            ],
+          },
+          {
+            title: 'Growth & Sales Funnel Specialist — Lo Que Mastica Tu Mascota (PetShop)',
+            subtitle: 'Pet shop chain with 17 locations + online sales',
+            bullets: [
+              'Responsible for driving business growth through data analysis, Business Intelligence, and sales funnel optimization. Designed KPIs and dashboards to support data-driven decision-making, optimized customer acquisition campaigns, audited the customer experience, and developed data-driven commercial strategies across 17 locations and the online channel, driving conversion, profitability, and business scalability.',
+            ],
+          },
+        ],
+      },
+
+      uk: {
+        pageTitle: 'Ронан Лаворато — Резюме (Українська)',
+        printLabel: 'Друк / PDF',
+        header: {
+          role: 'Залучення продажів (Sales acquisition)',
+          region: 'LATAM',
+        },
+        sidebar: {
+          contact: 'КОНТАКТИ',
+          languages: 'Мови',
+          education: 'Освіта',
+          technologies: 'Технології',
+          references: 'Рекомендації',
+          linkedinLink: 'Тут',
+          availability: 'Доступність: Повна зайнятість',
+        },
+        main: {
+          experience: 'ДОСВІД РОБОТИ',
+        },
+        languages: [
+          'Англійська — розмовний рівень',
+          'Іспанська — рідна',
+        ],
+        education: [
+          { title: 'Викладач психології', period: '(2014 - 2020)' },
+          { title: 'Магістратура з маркетингу', period: '(2020 - 2022)' },
+          { title: 'Соціальні комунікації', period: '(2012 - 2014)' },
+          { title: 'Project Manager (Microsoft)', period: '2024' },
+        ],
+        technologies: [
+          { label: 'Data:', value: 'Excel (Google Apps Script), Power BI, Amazon QS, Supabase, DB, SQL.' },
+          { label: 'CRM:', value: 'Kommo, Zoho, HubSpot.' },
+          { label: 'AI:', value: 'Skills, MCP, Multi-Agents, Orchestration.' },
+          { label: 'Мови коду:', value: 'JS, TS, JSX, SQL, HTML, CSS.' },
+          { label: 'SDK:', value: 'Antigravity, VS Code.' },
+        ],
+        references: [
+          { role: 'Head of Supply - Kodland', name: 'Nazareno', url: 'https://www.linkedin.com/in/nazareno-quiroga/' },
+          { role: 'CEO RTS', name: 'Vladimir Kornigor', url: 'https://www.linkedin.com/in/vladimirkornigor/' },
+          { role: '(Director) GoITeens', name: 'Danyar Akhmedov', url: 'https://www.linkedin.com/in/dannyakh/' },
+        ],
+        bio: [
+          'Привіт! Мені 31 рік, я живу в Ла-Платі, столиці провінції Буенос-Айрес, Аргентина.',
+          'Я вивчав психологію та соціальні комунікації в Національному університеті Ла-Плати. Мої основні сильні сторони зосереджені на технологіях, комерційній стратегії та розвитку бізнесу.',
+          'Протягом останніх 5+ років я допомагаю міжнародним стартапам у Латинській Америці масштабувати команди та операційні процеси, сприяючи експансії, оптимізації продажів і розвитку команд. Мої найсильніші навички — переговори, управління людьми та системний підхід із фокусом на результати та операційну ефективність.',
+          'Паралельно з комерційним досвідом я активно розвиваю знання у сфері технологій та програмування. Це дозволяє мені створювати рішення на основі даних, впроваджувати автоматизації та швидко адаптуватися до різних бізнес-середовищ і викликів.',
+          'Мене мотивують проєкти, де можна створити реальний вплив, оптимізувати процеси та побудувати масштабовані структури. Якщо ви читаєте це — я щиро зацікавлений у знайомстві та обговоренні того, як можу принести цінність вашій команді.',
+        ],
+        experiences: [
+          {
+            title: 'Sales Team Lead & Head of Coach (Kodland) Ed-Tech',
+            subtitle: '2022/24 - РФ - Сегмент LATAM',
+            bullets: [
+              'Адаптував процеси зростання та продажів до специфіки ринку LATAM.',
+              'Керував потоком понад 1,000 вхідних лідів на місяць, підтримуючи конверсію продажів на рівні 34%.',
+              'Забезпечував підтримку платіжних операцій та аналітику за допомогою Stripe і Amazon QuickSight.',
+              'Навчив та адаптував понад п’ять нових команд продажів, що сприяло зростанню середньої вартості замовлення (AOV) для NewCommerce.',
+              'Очолював та керував понад чотирма програмами менторства і коучингу.',
+              'Контролював KPI, аналізував показники ефективності та щотижнево відстежував бізнес-цілі.',
+            ],
+          },
+          {
+            title: 'Team Lead (GoITeens) Україна - Сегмент LATAM',
+            subtitle: '',
+            bullets: [
+              'Збільшив середній чек продажів на 20% серед нових клієнтів.',
+              'Планував і проводив комерційні зустрічі з потенційними клієнтами, надаючи консультативну підтримку щодо цифрових продуктів.',
+              'Розробив та оптимізував процеси продажів для покращення явки на зустрічі (lead-to-meeting) та загальної конверсії.',
+              'Оцінив та впровадив рішення платіжних шлюзів для оптимізації білінгових операцій на ринку LATAM.',
+            ],
+          },
+          {
+            title: 'Growth Partner (RTS) США - Сегмент LATAM',
+            subtitle: '',
+            bullets: [
+              'Впровадив нову операційну та комерційну B2C-структуру для підтримки зростання бізнесу.',
+              'Проводив аналіз даних для виявлення можливостей та підтримки стратегічних рішень.',
+              'Тісно співпрацював із CEO над проєктуванням та впровадженням нових процесів для ринку LATAM.',
+              'Проаналізував воронку продажів і визначив ключові вузькі місця, підвищивши явку клієнтів та показник Customer-to-Appointment (C2A).',
+              'Синхронізував пропускну здатність команди та операційне планування з обсягом рекламних кампаній для масштабованості та ефективності.',
+              'Оцінив та впровадив платіжні рішення для підтримки інтеграцій по всьому регіону LATAM.',
+            ],
+          },
+          {
+            title: 'Growth & Sales Funnel Specialist — Lo Que Mastica Tu Mascota (PetShop)',
+            subtitle: 'Мережа з 17 зоомагазинів + онлайн-продажі',
+            bullets: [
+              'Відповідав за зростання бізнесу через аналіз даних, Business Intelligence та оптимізацію воронки продажів. Розробив KPI та дашборди для прийняття рішень на основі даних, оптимізував кампанії залучення клієнтів, провів аудит клієнтського досвіду та створив комерційні стратегії для 17 локацій і онлайн-каналу, підвищивши конверсію, прибутковість та масштабованість бізнесу.',
+            ],
+          },
+        ],
+      },
+    };
+
+    let currentLang = 'es';
+
+    function loadLang() {
+      try {
+        const saved = localStorage.getItem('ronan_cv_lang');
+        if (saved && DATA[saved]) currentLang = saved;
+      } catch (e) {}
+    }
+
+    function saveLang(lang) {
+      try {
+        localStorage.setItem('ronan_cv_lang', lang);
+      } catch (e) {}
+    }
+
+    function getPath(obj, path) {
+      return path.split('.').reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : ''), obj);
+    }
+
+    function render() {
+      const t = DATA[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = t.pageTitle;
+
+      const printLabel = document.getElementById('printLabel');
+      if (printLabel) printLabel.textContent = t.printLabel;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const val = getPath(t, el.getAttribute('data-i18n'));
+        if (val) el.textContent = val;
+      });
+
+      // Language buttons
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lang') === currentLang;
+        btn.setAttribute('aria-pressed', String(active));
+        if (active) {
+          btn.classList.add('bg-cvyellow', 'text-cvdark');
+          btn.classList.remove('text-slate-300', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-cvyellow', 'text-cvdark');
+          btn.classList.add('text-slate-300', 'hover:text-white');
+        }
+      });
+
+      // Languages
+      const langEl = document.getElementById('languagesList');
+      if (langEl) {
+        langEl.innerHTML = t.languages.map((item) => `<li>${item}</li>`).join('');
+      }
+
+      // Education
+      const eduEl = document.getElementById('educationList');
+      if (eduEl) {
+        eduEl.innerHTML = t.education.map((ed) => `
+          <li>
+            <div class="font-medium text-white">${ed.title}</div>
+            <div class="text-slate-400 text-xs">${ed.period}</div>
+          </li>
+        `).join('');
+      }
+
+      // Technologies
+      const techEl = document.getElementById('techList');
+      if (techEl) {
+        techEl.innerHTML = t.technologies.map((tech) => `
+          <p><span class="font-bold text-cvyellow">${tech.label}</span> ${tech.value}</p>
+        `).join('');
+      }
+
+      // References
+      const refEl = document.getElementById('referencesList');
+      if (refEl) {
+        refEl.innerHTML = t.references.map((ref) => `
+          <div>
+            <div class="text-slate-300">${ref.role}</div>
+            <div class="font-semibold text-white">${ref.name}</div>
+            <div>
+              LinkedIn:
+              <a href="${ref.url}" target="_blank" rel="noopener noreferrer" class="text-cvyellow underline underline-offset-2 hover:text-cvcyan transition-colors">${t.sidebar.linkedinLink}</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Availability
+      const availEl = document.getElementById('availabilityText');
+      if (availEl) availEl.textContent = t.sidebar.availability;
+
+      // Bio
+      const bioEl = document.getElementById('bioContainer');
+      if (bioEl) {
+        bioEl.innerHTML = t.bio.map((p) => `<p>${p}</p>`).join('');
+      }
+
+      // Experiences
+      const expEl = document.getElementById('experienceList');
+      if (expEl) {
+        expEl.innerHTML = t.experiences.map((exp) => `
+          <article>
+            <h3 class="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">${exp.title}</h3>
+            ${exp.subtitle ? `<p class="text-xs sm:text-[13px] font-semibold text-slate-600 mt-0.5">${exp.subtitle}</p>` : ''}
+            <ul class="mt-2.5 space-y-1.5 text-[13px] sm:text-[13.5px] text-slate-700 leading-relaxed list-disc pl-5 marker:text-slate-500">
+              ${exp.bullets.map((b) => `<li>${b}</li>`).join('')}
+            </ul>
+          </article>
+        `).join('');
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLang();
+      render();
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('data-lang');
+          if (next && DATA[next] && next !== currentLang) {
+            currentLang = next;
+            saveLang(next);
+            render();
+          }
+        });
+      });
+
+      const printBtn = document.getElementById('printBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+    });
+  </script>
+</body>
+</html>
